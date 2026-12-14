@@ -52,7 +52,58 @@ export const portfolioData = {
     linkedin: 'https://www.linkedin.com/in/subash-kumar-255015380',
     instagram: 'https://www.instagram.com/its_subhash__45',
     instagramHandle: '@its_subhash__45',
+    whatsapp: {
+      // Enter country code + 10-digit number (e.g. '919876543210') to enable WhatsApp CTA
+      number: '',
+      defaultMessage:
+        'Hi Subhash! I saw your portfolio and would like to discuss a project or collaboration.',
+    },
   },
+
+  services: [
+    {
+      id: 'web-dev',
+      title: 'Web Development & 3D UI',
+      icon: 'code',
+      accent: 'cyan',
+      tag: 'Frontend & Node.js',
+      description:
+        'Clean, responsive websites, interactive 3D landing pages, and modular JavaScript / Node.js web apps built for speed and easy updates.',
+      deliverables: [
+        'Responsive Portfolio & Business Sites',
+        'Interactive 3D / Glassmorphism UI',
+        'JavaScript & Node.js Logic + Git Setup',
+      ],
+    },
+    {
+      id: 'video-editing',
+      title: 'Video Editing & Content Creation',
+      icon: 'video',
+      accent: 'emerald',
+      tag: 'Reels & YouTube',
+      description:
+        'End-to-end production from camera shooting to crisp post-production edits tailored for Instagram Reels, Shorts, and creator storytelling.',
+      deliverables: [
+        'Short-Form Reels & YouTube Edits',
+        'On-Location Video Shooting & Framing',
+        'Pacing, Transitions & Audio Sync',
+      ],
+    },
+    {
+      id: 'graphic-dtp',
+      title: 'Graphic & DTP Design',
+      icon: 'layers',
+      accent: 'indigo',
+      tag: 'Photoshop & CorelDraw',
+      description:
+        'Eye-catching creator thumbnails, college event posters, and structured print/digital layouts backed by ADCA DTP training.',
+      deliverables: [
+        'YouTube & Reel Cover Thumbnails',
+        'Event Posters, Banners & Flyers',
+        'PageMaker & CorelDraw Layouts',
+      ],
+    },
+  ],
 
   bcaProgram: {
     degree: 'Bachelor of Computer Applications (BCA)',
@@ -215,6 +266,8 @@ export const portfolioData = {
       badge: '75% • Grade A',
       marksSummary: '675 / 900 Marks',
       category: 'Diploma',
+      regNo: 'SMCC/ADCA/06-23/584',
+      image: '',
       details: [
         'Project / Assignment: 85/100',
         'MS-Windows: 83/100',
@@ -222,6 +275,17 @@ export const portfolioData = {
         'Computer Fundamental & MS-Office: 75/100',
         'DTP (PageMaker, CorelDraw, Photoshop): 74/100',
         'HTML: 71/100 • Tally: 70/100 • C/C++: 64/100',
+      ],
+      modules: [
+        { name: 'Computer Fundamental', max: 100, obtained: 75 },
+        { name: 'MS-Windows', max: 100, obtained: 83 },
+        { name: 'MS-Office (Word, Excel, PowerPoint, Access)', max: 100, obtained: 75 },
+        { name: 'Internet', max: 100, obtained: 78 },
+        { name: 'Tally', max: 100, obtained: 70 },
+        { name: 'DTP (PageMaker, CorelDraw, Photoshop)', max: 100, obtained: 74 },
+        { name: 'HTML', max: 100, obtained: 71 },
+        { name: 'C / C++', max: 100, obtained: 64 },
+        { name: 'Project / Assignment', max: 100, obtained: 85 },
       ],
     },
     {
@@ -234,10 +298,13 @@ export const portfolioData = {
       badge: 'Hackathon',
       marksSummary: '2-Day Tech & Innovation Event',
       category: 'Hackathon',
+      regNo: 'SRIJAN 1.0 • DPG Degree College',
+      image: '',
       details: [
         'Participated in SPARKATHON under SRIJAN 1.0 at DPG Degree College',
         'Collaborated on rapid problem solving and technical presentation',
       ],
+      modules: [],
     },
     /*
      * ADD NEW CERTIFICATE HERE:
@@ -265,8 +332,8 @@ export const portfolioData = {
       status: 'Live Code',
       year: '2026',
       summary:
-        'A modular, data-driven 3D portfolio built with Three.js and Vite. Engineered with a single central data module so new semesters, CGPA calculations, certificates, and projects update automatically.',
-      tech: ['Three.js', 'Vite', 'JavaScript', 'CSS3', 'Git'],
+        'A modular, data-driven 3D portfolio built with Three.js and native ES modules. Engineered with a single central data file so new semesters, CGPA calculations, certificates, and projects update automatically.',
+      tech: ['Three.js', 'JavaScript', 'CSS3', 'HTML5', 'Git'],
       links: [
         {
           label: 'GitHub Repo',

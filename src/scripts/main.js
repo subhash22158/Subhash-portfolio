@@ -125,6 +125,124 @@ function setupContactForm(email) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function setupCertificateModal(certifications) {
+  const modal = document.getElementById('cert-modal');
+  const closeBtn = document.getElementById('cert-modal-close');
+  const titleEl = document.getElementById('cert-modal-title');
+  const catEl = document.getElementById('cert-modal-cat');
+  const badgeEl = document.getElementById('cert-modal-badge');
+  const issuerEl = document.getElementById('cert-modal-issuer');
+  const metaEl = document.getElementById('cert-modal-meta');
+  const imgWrap = document.getElementById('cert-modal-image-wrap');
+  const imgEl = document.getElementById('cert-modal-image');
+  const bodyEl = document.getElementById('cert-modal-body');
+
+  if (!modal || !Array.isArray(certifications)) return;
+
+  let lastTrigger = null;
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  };
+
+  const openModal = (cert, trigger) => {
+    lastTrigger = trigger || null;
+    catEl.textContent = cert.category || '';
+    badgeEl.textContent = cert.badge || '';
+    titleEl.textContent = cert.title || '';
+    issuerEl.textContent = cert.issuer || '';
+    metaEl.textContent = [
+      cert.credentialMeta,
+      cert.regNo ? `ID: ${cert.regNo}` : '',
+      cert.period,
+      cert.issueDate ? `Issued ${cert.issueDate}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+    if (cert.image) {
+      imgEl.src = cert.image;
+      imgEl.alt = `${cert.title} certificate`;
+      imgWrap.hidden = false;
+    } else {
+      imgEl.src = '';
+      imgWrap.hidden = true;
+    }
+
+    if (Array.isArray(cert.modules) && cert.modules.length > 0) {
+      bodyEl.innerHTML = `
+        <div class="cert-table-wrap">
+          <table class="cert-marks-table">
+            <thead>
+              <tr>
+                <th>Module / Paper</th>
+                <th>Full Marks</th>
+                <th>Obtained</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cert.modules
+                .map(
+                  (m) => `
+                  <tr>
+                    <td>${escapeHtml(m.name)}</td>
+                    <td>${escapeHtml(m.max)}</td>
+                    <td><strong>${escapeHtml(m.obtained)}</strong></td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+          <p class="cert-modal-total">Total Result: <strong>${escapeHtml(cert.marksSummary)}</strong> (${escapeHtml(cert.badge)})</p>
+        </div>
+      `;
+    } else {
+      bodyEl.innerHTML = `
+        <div class="cert-modal-notes">
+          <p class="cert-modal-total"><strong>Overview:</strong> ${escapeHtml(cert.marksSummary)}</p>
+          <ul class="cert-details">
+            ${(cert.details || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+
+  document.querySelectorAll('[data-cert-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const certId = btn.dataset.certOpen;
+      const cert = certifications.find((c) => c.id === certId);
+      if (cert) openModal(cert, btn);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+}
+
 function setupScrollRevealAndSpy() {
   const reveals = document.querySelectorAll('.reveal');
 
@@ -181,6 +299,7 @@ function bootstrap() {
   setupMobileMenu();
   setupCopyEmail();
   setupContactForm(portfolioData.contact.email);
+  setupCertificateModal(portfolioData.certifications);
   setupScrollRevealAndSpy();
 }
 

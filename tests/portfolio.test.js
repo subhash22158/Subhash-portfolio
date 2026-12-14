@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { portfolioData } from '../src/data/portfolioData.js';
 import { calculateAcademicStats } from '../src/utils/academicStats.js';
+import { buildWhatsAppUrl } from '../src/utils/contactLinks.js';
 import { renderPortfolio } from '../src/scripts/render.js';
 
 test('calculateAcademicStats computes accurate BCA CGPA and progress for 2 semesters', () => {
@@ -80,10 +81,31 @@ test('renderPortfolio outputs expected content and escapes untrusted HTML', () =
   assert.match(html, /8\.29/);
   assert.match(html, /ADCA/);
   assert.match(html, /SPARKATHON/);
+  assert.match(html, /id="services"/);
+  assert.match(html, /Web Development &amp; 3D UI/);
+  assert.match(html, /data-cert-open="adca-2024"/);
+  assert.match(html, /id="cert-modal"/);
 
   const xssData = structuredClone(portfolioData);
   xssData.profile.name = '<script>alert("xss")</script>';
   const safeHtml = renderPortfolio(xssData, stats);
   assert.equal(safeHtml.includes('<script>alert("xss")</script>'), false);
   assert.equal(safeHtml.includes('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'), true);
+});
+
+test('buildWhatsAppUrl generates clean wa.me link only when valid number is configured', () => {
+  assert.equal(buildWhatsAppUrl({ number: '' }), '');
+  assert.equal(buildWhatsAppUrl({ number: '12345' }), '');
+
+  const url = buildWhatsAppUrl({
+    number: '+91 98765-43210',
+    defaultMessage: 'Hello Subhash!',
+  });
+  assert.equal(url, 'https://wa.me/919876543210?text=Hello%20Subhash!');
+
+  const dataWithWa = structuredClone(portfolioData);
+  dataWithWa.contact.whatsapp.number = '919876543210';
+  const stats = calculateAcademicStats(dataWithWa.bcaProgram);
+  const htmlWithWa = renderPortfolio(dataWithWa, stats);
+  assert.match(htmlWithWa, /https:\/\/wa\.me\/919876543210/);
 });

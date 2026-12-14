@@ -1080,11 +1080,70 @@ img {
   gap: 0.65rem;
 }
 
+/* ================= SERVICES & COLLABORATION ================= */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.35rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  margin: 0 0 0.5rem;
+}
+
+.service-desc {
+  margin: 0 0 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.91rem;
+}
+
+.service-list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  flex-grow: 1;
+}
+
+.service-list li {
+  margin-bottom: 0.35rem;
+}
+
+.service-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.social-whatsapp {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--emerald);
+}
+
 /* ================= CERTIFICATIONS ================= */
 .certs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.35rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
 }
 
 .cert-header {
@@ -1130,14 +1189,121 @@ img {
 }
 
 .cert-details {
-  margin: 0.75rem 0 0;
+  margin: 0.75rem 0 1.15rem;
   padding-left: 1.1rem;
   color: var(--text-secondary);
   font-size: 0.86rem;
+  flex-grow: 1;
 }
 
 .cert-details li {
   margin-bottom: 0.28rem;
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ================= CERTIFICATE MODAL ================= */
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(3, 6, 15, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cert-modal-panel {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: rgba(13, 20, 38, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.cert-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cert-modal-close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.cert-modal-close:hover {
+  border-color: var(--cyan);
+}
+
+.cert-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.3rem;
+}
+
+.cert-modal-issuer {
+  margin: 0 0 0.2rem;
+  font-weight: 600;
+}
+
+.cert-modal-meta {
+  margin: 0 0 1.1rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.cert-modal-image-wrap {
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+}
+
+.cert-table-wrap {
+  overflow-x: auto;
+}
+
+.cert-marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  margin-bottom: 0.9rem;
+}
+
+.cert-marks-table th,
+.cert-marks-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  text-align: left;
+}
+
+.cert-marks-table th {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.cert-modal-total {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--emerald);
 }
 
 /* ================= CONTACT ================= */

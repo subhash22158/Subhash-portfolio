@@ -1,4 +1,5 @@
 import { icon } from './icons.js';
+import { buildWhatsAppUrl } from '../utils/contactLinks.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -17,7 +18,17 @@ function getGradeClass(grade) {
 }
 
 export function renderPortfolio(data, academicStats) {
-  const { profile, contact, bcaProgram, schooling, skills, certifications, projects } = data;
+  const {
+    profile,
+    contact,
+    services = [],
+    bcaProgram,
+    schooling,
+    skills,
+    certifications,
+    projects,
+  } = data;
+  const whatsappUrl = buildWhatsAppUrl(contact.whatsapp);
 
   return `
     <header class="navbar" id="navbar">
@@ -32,6 +43,7 @@ export function renderPortfolio(data, academicStats) {
           <a href="#academics" class="nav-link">Academics</a>
           <a href="#skills" class="nav-link">Skills</a>
           <a href="#projects" class="nav-link">Projects</a>
+          <a href="#services" class="nav-link">Services</a>
           <a href="#certifications" class="nav-link">Certifications</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
@@ -49,6 +61,7 @@ export function renderPortfolio(data, academicStats) {
         <a href="#academics" class="mobile-link">Academics</a>
         <a href="#skills" class="mobile-link">Skills</a>
         <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#services" class="mobile-link">Services</a>
         <a href="#certifications" class="mobile-link">Certifications</a>
         <a href="#contact" class="mobile-link">Contact</a>
       </div>
@@ -104,6 +117,14 @@ export function renderPortfolio(data, academicStats) {
                 ${icon('instagram')}
                 <span>Instagram</span>
               </a>
+              ${
+                whatsappUrl
+                  ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip social-whatsapp" aria-label="WhatsApp">
+                      ${icon('whatsapp')}
+                      <span>WhatsApp</span>
+                    </a>`
+                  : ''
+              }
             </div>
           </div>
 
@@ -443,14 +464,66 @@ export function renderPortfolio(data, academicStats) {
         </div>
       </section>
 
+      <!-- SERVICES & COLLABORATION -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">05 / Services</span>
+            <h2 class="section-title">How I Can Help You</h2>
+            <p class="section-desc">
+              Available for freelance web builds, short-form/YouTube video editing, and visual design collaborations.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            ${services
+              .map(
+                (srv) => {
+                  const srvWaUrl = buildWhatsAppUrl(
+                    contact.whatsapp,
+                    `Hi Subhash! I'd like to discuss "${srv.title}" with you.`
+                  );
+                  return `
+                  <article class="glass-card service-card reveal" data-tilt data-tilt-max="6">
+                    <div class="service-top">
+                      <div class="card-icon ${escapeHtml(srv.accent)}">${icon(srv.icon)}</div>
+                      <span class="pill-tag">${escapeHtml(srv.tag)}</span>
+                    </div>
+                    <h3>${escapeHtml(srv.title)}</h3>
+                    <p class="service-desc">${escapeHtml(srv.description)}</p>
+                    <ul class="service-list">
+                      ${srv.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+                    </ul>
+                    <div class="service-cta">
+                      ${
+                        srvWaUrl
+                          ? `<a href="${escapeHtml(srvWaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                              ${icon('whatsapp')}
+                              <span>WhatsApp Me</span>
+                            </a>`
+                          : `<a href="#contact" class="btn btn-sm btn-glass">
+                              <span>Book / Collaborate</span>
+                              ${icon('arrowUpRight')}
+                            </a>`
+                      }
+                    </div>
+                  </article>
+                `;
+                }
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
       <!-- CERTIFICATIONS & ACHIEVEMENTS -->
       <section class="section" id="certifications">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">05 / Credentials</span>
+            <span class="section-kicker">06 / Credentials</span>
             <h2 class="section-title">Certifications &amp; Hackathons</h2>
             <p class="section-desc">
-              Verified diplomas and college innovation events, structured for quick additions over upcoming semesters.
+              Verified diplomas and college innovation events — click any credential to inspect its full details &amp; marksheet breakdown.
             </p>
           </div>
 
@@ -473,6 +546,12 @@ export function renderPortfolio(data, academicStats) {
                   <ul class="cert-details">
                     ${cert.details.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
                   </ul>
+                  <div class="cert-actions">
+                    <button type="button" class="btn btn-sm btn-glass cert-open-btn" data-cert-open="${escapeHtml(cert.id)}">
+                      ${icon('eye')}
+                      <span>View Certificate</span>
+                    </button>
+                  </div>
                 </article>
               `
               )
@@ -486,7 +565,7 @@ export function renderPortfolio(data, academicStats) {
         <div class="container">
           <div class="glass-card contact-panel reveal">
             <div class="contact-info">
-              <span class="section-kicker">06 / Contact</span>
+              <span class="section-kicker">07 / Contact</span>
               <h2 class="section-title">Let's Build or Create Together</h2>
               <p class="section-desc">
                 Open to web development internships, freelance frontend/Node.js projects, hackathon teams, and video editing / content collaborations.
@@ -531,6 +610,18 @@ export function renderPortfolio(data, academicStats) {
                   </div>
                   ${icon('arrowUpRight', 'icon arrow-end')}
                 </a>
+                ${
+                  whatsappUrl
+                    ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                        <div class="card-icon emerald">${icon('whatsapp')}</div>
+                        <div class="contact-item-body">
+                          <span class="contact-label">WhatsApp (Quick Chat)</span>
+                          <span class="contact-value">Message on WhatsApp</span>
+                        </div>
+                        ${icon('arrowUpRight', 'icon arrow-end')}
+                      </a>`
+                    : ''
+                }
               </div>
             </div>
 
@@ -569,6 +660,30 @@ export function renderPortfolio(data, academicStats) {
         <p class="footer-note">Modular 3D Portfolio · Easy updates via <code>src/data/portfolioData.js</code></p>
       </div>
     </footer>
+
+    <div class="cert-modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+      <div class="cert-modal-panel glass-card">
+        <div class="cert-modal-top">
+          <div class="cert-badges">
+            <span class="pill-tag" id="cert-modal-cat"></span>
+            <span class="cert-score-badge" id="cert-modal-badge"></span>
+          </div>
+          <button type="button" class="cert-modal-close" id="cert-modal-close" aria-label="Close certificate preview">
+            ${icon('close')}
+          </button>
+        </div>
+
+        <h3 class="cert-modal-title" id="cert-modal-title"></h3>
+        <p class="cert-modal-issuer" id="cert-modal-issuer"></p>
+        <p class="cert-modal-meta" id="cert-modal-meta"></p>
+
+        <div class="cert-modal-image-wrap" id="cert-modal-image-wrap" hidden>
+          <img src="" alt="" id="cert-modal-image" />
+        </div>
+
+        <div class="cert-modal-body" id="cert-modal-body"></div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   `;
