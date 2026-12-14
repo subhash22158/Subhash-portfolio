@@ -75,16 +75,22 @@ test('renderPortfolio outputs expected content and escapes untrusted HTML', () =
   const stats = calculateAcademicStats(portfolioData.bcaProgram);
   const html = renderPortfolio(portfolioData, stats);
 
-  assert.match(html, /Subhash Kumar/);
+  assert.match(html, /Subhash/);
   assert.match(html, /DPG Degree College, Gurugram/);
   assert.match(html, /7\.70/);
   assert.match(html, /8\.29/);
   assert.match(html, /ADCA/);
   assert.match(html, /SPARKATHON/);
+  assert.match(html, /id="pull-cord-btn"/);
+  assert.match(html, /id="workshops"/);
+  assert.match(html, /data-door-target="web-workshop"/);
+  assert.match(html, /id="journey"/);
+  assert.match(html, /id="timeline-year"/);
   assert.match(html, /id="services"/);
   assert.match(html, /Web Development &amp; 3D UI/);
   assert.match(html, /data-cert-open="adca-2024"/);
   assert.match(html, /id="cert-modal"/);
+  assert.match(html, /https:\/\/wa\.me\/916200774545/);
 
   const xssData = structuredClone(portfolioData);
   xssData.profile.name = '<script>alert("xss")</script>';

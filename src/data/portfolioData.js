@@ -18,10 +18,10 @@ export const portfolioData = {
     monogram: 'SK',
     headline: 'BCA Student • Web Developer • Content Creator & Video Editor',
     roles: [
-      'Web Developer',
-      'Content Creator',
-      'Video Editor',
-      'BCA Undergraduate',
+      'Web apps',
+      '3D interfaces',
+      'Reels & video edits',
+      'Java & Node.js logic',
     ],
     badge: 'BCA Batch 2025–2028 • Open to Internships & Collabs',
     avatar: './assets/images/subhash-profile.jpg',
@@ -53,12 +53,174 @@ export const portfolioData = {
     instagram: 'https://www.instagram.com/its_subhash__45',
     instagramHandle: '@its_subhash__45',
     whatsapp: {
-      // Enter country code + 10-digit number (e.g. '919876543210') to enable WhatsApp CTA
-      number: '',
+      number: '916200774545',
+      displayNumber: '+91 62007 74545',
       defaultMessage:
         'Hi Subhash! I saw your portfolio and would like to discuss a project or collaboration.',
     },
   },
+
+  workshops: [
+    {
+      id: 'web-workshop',
+      label: 'Web development',
+      shortTitle: 'Web Dev',
+      doorColor: 'blue',
+      icon: 'code',
+      headline: 'Web Development & Interactive UI',
+      summary:
+        'Responsive frontend architectures, Node.js backends, and interactive 3D web experiences engineered with clean, modular code.',
+      highlights: [
+        'Interactive 3D Personal Portfolio (Three.js + Modular ESM)',
+        'SPARKATHON SRIJAN 1.0 Rapid Prototype (DPG College)',
+        'HTML5, CSS3, JavaScript (ES6+), Node.js & Git',
+      ],
+      mockupTitle: 'Subhash-portfolio · 3D Modular Web App',
+      mockupSubtitle: 'Zero-build ESM + Three.js + Live Academic Engine',
+      tags: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Three.js', 'Git'],
+      ctaLabel: 'Open GitHub Repo',
+      ctaUrl: 'https://github.com/subhash22158/Subhash-portfolio',
+    },
+    {
+      id: 'video-workshop',
+      label: 'Content & Video',
+      shortTitle: 'Video Lab',
+      doorColor: 'emerald',
+      icon: 'video',
+      headline: 'Video Shooting, Editing & Storytelling',
+      summary:
+        'End-to-end visual production from concept planning and camera framing to rhythmic cuts, transitions, and engaging short-form reels.',
+      highlights: [
+        'Short-Form Instagram Reels & Creator Edits (@its_subhash__45)',
+        'On-Location Video Shooting & Visual Framing',
+        'Audio Sync, Pacing & Retention-Focused Storytelling',
+      ],
+      mockupTitle: '@its_subhash__45 · Creator Studio',
+      mockupSubtitle: 'Video Shooting · Post-Production · Visual Reels',
+      tags: ['Video Shooting', 'Video Editing', 'Content Creation', 'Storytelling'],
+      ctaLabel: 'Watch on Instagram',
+      ctaUrl: 'https://www.instagram.com/its_subhash__45',
+    },
+    {
+      id: 'cs-workshop',
+      label: 'Programming & CS',
+      shortTitle: 'CS Core',
+      doorColor: 'indigo',
+      icon: 'terminal',
+      headline: 'Computer Science Core & Problem Solving',
+      summary:
+        'Strong BCA academic foundation with A+ practical & theory grades across Object-Oriented Programming in Java, Data Structures, and Operating Systems.',
+      highlights: [
+        '8.29 SGPA in BCA Semester 2 (+1.24 jump from Sem 1)',
+        'A+ in OOP using Java, Data Structures & Web Technologies',
+        'Python Scripting, Basic DSA, DBMS & C/C++',
+      ],
+      mockupTitle: 'BCA Sem 2 Transcript · 8.29 SGPA',
+      mockupSubtitle: 'A+ in Java OOP · Data Structures · Web Tech',
+      tags: ['Java (OOP)', 'Data Structures', 'Python', 'DBMS', 'C / C++', 'OS'],
+      ctaLabel: 'View Academic Tracker',
+      ctaUrl: '#academics',
+    },
+    {
+      id: 'design-workshop',
+      label: 'Graphic & DTP',
+      shortTitle: 'Design Studio',
+      doorColor: 'amber',
+      icon: 'layers',
+      headline: 'Graphic Design, Thumbnails & DTP',
+      summary:
+        'High-clarity creator thumbnails, college event posters, and structured print/digital graphics backed by 1-year ADCA certification.',
+      highlights: [
+        'ADCA Diploma (75% Grade A) — 85/100 in Capstone Project',
+        'Adobe Photoshop, CorelDraw & PageMaker Layouts',
+        'Creator Cover Art, Banners & Documentation Systems',
+      ],
+      mockupTitle: 'ADCA Design & DTP Suite · 75% Grade A',
+      mockupSubtitle: 'Photoshop · CorelDraw · PageMaker · MS Office',
+      tags: ['Photoshop', 'CorelDraw', 'PageMaker', 'DTP', 'Thumbnails'],
+      ctaLabel: 'Discuss Design Project',
+      ctaUrl: 'https://wa.me/916200774545',
+    },
+  ],
+
+  timeline: [
+    {
+      year: '2026',
+      items: [
+        {
+          tag: 'Hackathon · Oct 2026',
+          title: 'SPARKATHON at SRIJAN 1.0',
+          org: 'DPG Degree College, Gurugram',
+          description:
+            'Participated in the 2-day SPARKATHON tech & innovation sprint during BCA 3rd Semester, building and presenting rapid technical solutions.',
+          certId: 'sparkathon-2026',
+        },
+        {
+          tag: 'BCA Semester 2 · May 2026',
+          title: 'Jumped to 8.29 SGPA (7.70 CGPA)',
+          org: 'DPG Degree College (MDU, Rohtak)',
+          description:
+            'Scored A+ in OOP using Java, Data Structures, Web Technologies, and Operating Systems Practicals — a +1.24 SGPA boost over Semester 1.',
+          anchor: '#academics',
+        },
+        {
+          tag: 'BCA Semester 1 · Dec 2025 (Pub. Feb 2026)',
+          title: '7.05 SGPA & A+ in CS Labs',
+          org: 'DPG Degree College (MDU, Rohtak)',
+          description:
+            'Built foundational fluency in Computer Architecture and Problem Solving Techniques with A+ in both practical labs.',
+          anchor: '#academics',
+        },
+      ],
+    },
+    {
+      year: '2025',
+      items: [
+        {
+          tag: 'Higher Education · 2025–2028',
+          title: 'Started BCA in Gurugram',
+          org: 'DPG Degree College, Sector-34, Gurugram',
+          description:
+            'Moved from Darbhanga, Bihar to Gurugram, Haryana to pursue Bachelor of Computer Applications alongside web development and video creation.',
+          anchor: '#academics',
+        },
+        {
+          tag: 'Class 12th · Mar 2025',
+          title: 'Intermediate — 1st Division (67.6%)',
+          org: 'Marwari College, Darbhanga (BSEB, Patna)',
+          description:
+            'Completed Class 12th (338/500) with Distinction (D) in Geography (77/100).',
+          anchor: '#academics',
+        },
+      ],
+    },
+    {
+      year: '2024',
+      items: [
+        {
+          tag: 'Diploma · Jun 2023 – May 2024',
+          title: 'ADCA — 75% (Grade A)',
+          org: 'Smart Move Computer Classes, Darbhanga',
+          description:
+            'Completed 1-year Advanced Diploma in Computer Application (675/900) covering C/C++, HTML, DTP (Photoshop, CorelDraw, PageMaker), Tally, and 85/100 in Project.',
+          certId: 'adca-2024',
+        },
+      ],
+    },
+    {
+      year: '2023',
+      items: [
+        {
+          tag: 'Class 10th · Mar 2023',
+          title: 'Matriculation — 1st Division (65.8%)',
+          org: 'Raj High School, Darbhanga (BSEB, Patna)',
+          description:
+            'Completed Secondary School Examination (329/500, 1st Division) and began formal computer studies.',
+          anchor: '#academics',
+        },
+      ],
+    },
+  ],
 
   services: [
     {

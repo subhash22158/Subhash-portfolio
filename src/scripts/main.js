@@ -1,8 +1,18 @@
 import { portfolioData } from '../data/portfolioData.js';
 import { calculateAcademicStats } from '../utils/academicStats.js';
+import { buildWhatsAppUrl } from '../utils/contactLinks.js';
 import { renderPortfolio } from './render.js';
 import { init3DScene } from './scene3d.js';
 import { init3DTiltCards } from './tilt3d.js';
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -13,6 +23,82 @@ function showToast(message) {
   showToast._timer = window.setTimeout(() => {
     toast.classList.remove('visible');
   }, 2600);
+}
+
+function setupPullCordTheme(sceneCtrl) {
+  const btn = document.getElementById('pull-cord-btn');
+  const track = document.getElementById('cord-track');
+  const hint = document.getElementById('cord-hint');
+  if (!btn || !track) return;
+
+  let currentTheme = 'light';
+  try {
+    const saved = window.localStorage.getItem('subhash-theme');
+    if (saved === 'dark' || saved === 'light') currentTheme = saved;
+  } catch {
+    // ignore storage errors
+  }
+
+  const applyTheme = (theme) => {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (hint) {
+      hint.textContent = theme === 'dark' ? 'Lights on' : 'Pull me';
+    }
+    sceneCtrl?.setTheme?.(theme);
+    try {
+      window.localStorage.setItem('subhash-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  applyTheme(currentTheme);
+
+  const triggerPull = () => {
+    btn.classList.remove('is-pulling');
+    // Force reflow to restart spring animation
+    void btn.offsetWidth;
+    btn.classList.add('is-pulling');
+    const next = currentTheme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    showToast(next === 'dark' ? '3D Dark Lab Mode Activated' : 'Clean Studio Light Mode Activated');
+  };
+
+  let startY = 0;
+  let dragging = false;
+  let dragged = false;
+
+  btn.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    dragged = false;
+    startY = e.clientY;
+    btn.setPointerCapture?.(e.pointerId);
+  });
+
+  btn.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const delta = Math.max(0, Math.min(44, e.clientY - startY));
+    if (delta > 6) dragged = true;
+    track.style.transform = `translateY(${delta}px)`;
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    track.style.transform = '';
+    if (dragged) {
+      triggerPull();
+    }
+  };
+
+  btn.addEventListener('pointerup', endDrag);
+  btn.addEventListener('pointercancel', endDrag);
+  btn.addEventListener('click', () => {
+    if (!dragged) triggerPull();
+    dragged = false;
+  });
 }
 
 function setupRoleRotator(roles) {
@@ -27,7 +113,55 @@ function setupRoleRotator(roles) {
       el.textContent = roles[index];
       el.classList.remove('fade-out');
     }, 220);
-  }, 2800);
+  }, 2600);
+}
+
+function setupWorkshopDoors() {
+  const doors = document.querySelectorAll('.door-card[data-door-target]');
+  const panels = document.querySelectorAll('.workshop-panel');
+  if (!doors.length) return;
+
+  doors.forEach((door) => {
+    door.addEventListener('click', () => {
+      const targetId = door.dataset.doorTarget;
+
+      doors.forEach((d) => {
+        const active = d === door;
+        d.classList.toggle('is-open', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.id === `ws-${targetId}`;
+        panel.classList.toggle('active', match);
+        panel.hidden = !match;
+      });
+    });
+  });
+}
+
+function setupTimelineYearSync() {
+  const yearDisplay = document.getElementById('timeline-year');
+  const groups = document.querySelectorAll('.timeline-year-block[data-year-group]');
+  if (!yearDisplay || !groups.length || !('IntersectionObserver' in window)) return;
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const yr = entry.target.dataset.yearGroup;
+          if (yr && yearDisplay.textContent.trim() !== yr) {
+            yearDisplay.classList.add('year-flip');
+            yearDisplay.textContent = yr;
+            window.setTimeout(() => yearDisplay.classList.remove('year-flip'), 240);
+          }
+        }
+      });
+    },
+    { rootMargin: '-35% 0px -45% 0px' }
+  );
+
+  groups.forEach((g) => obs.observe(g));
 }
 
 function setupSemesterTabs() {
@@ -107,8 +241,9 @@ function setupCopyEmail() {
   });
 }
 
-function setupContactForm(email) {
+function setupContactForm(email, whatsappConfig) {
   const form = document.getElementById('contact-form');
+  const waBtn = document.getElementById('send-wa-form-btn');
   if (!form) return;
 
   form.addEventListener('submit', (e) => {
@@ -123,15 +258,22 @@ function setupContactForm(email) {
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     showToast('Opening your email client...');
   });
-}
 
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      const formData = new FormData(form);
+      const name = String(formData.get('name') || '').trim();
+      const topic = String(formData.get('topic') || 'Collaboration').trim();
+      const message = String(formData.get('message') || '').trim();
+      const fullMsg = message
+        ? `Hi Subhash! I'm ${name || 'a visitor'} (${topic}).\n\n${message}`
+        : `Hi Subhash! I'd like to discuss ${topic} with you.`;
+      const waUrl = buildWhatsAppUrl(whatsappConfig, fullMsg);
+      if (waUrl) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
+  }
 }
 
 function setupCertificateModal(certifications) {
@@ -289,16 +431,19 @@ function bootstrap() {
   app.innerHTML = renderPortfolio(portfolioData, academicStats);
 
   const canvas = document.getElementById('bg-canvas');
-  init3DScene(canvas);
+  const sceneCtrl = init3DScene(canvas, 'light');
+  setupPullCordTheme(sceneCtrl);
   init3DTiltCards();
 
   setupRoleRotator(portfolioData.profile.roles);
+  setupWorkshopDoors();
+  setupTimelineYearSync();
   setupSemesterTabs();
   setupFilterGroup('[data-skill-filter]', '[data-skill-cat]', 'skillFilter');
   setupFilterGroup('[data-project-filter]', '[data-project-cat]', 'projectFilter');
   setupMobileMenu();
   setupCopyEmail();
-  setupContactForm(portfolioData.contact.email);
+  setupContactForm(portfolioData.contact.email, portfolioData.contact.whatsapp);
   setupCertificateModal(portfolioData.certifications);
   setupScrollRevealAndSpy();
 }

@@ -21,6 +21,8 @@ export function renderPortfolio(data, academicStats) {
   const {
     profile,
     contact,
+    workshops = [],
+    timeline = [],
     services = [],
     bcaProgram,
     schooling,
@@ -28,7 +30,10 @@ export function renderPortfolio(data, academicStats) {
     certifications,
     projects,
   } = data;
+
   const whatsappUrl = buildWhatsAppUrl(contact.whatsapp);
+  const firstWorkshop = workshops[0] || null;
+  const initialYear = timeline[0]?.year || '2026';
 
   return `
     <header class="navbar" id="navbar">
@@ -39,36 +44,62 @@ export function renderPortfolio(data, academicStats) {
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#about" class="nav-link">About</a>
+          <a href="#workshops" class="nav-link">Workshops</a>
+          <a href="#journey" class="nav-link">Journey</a>
           <a href="#academics" class="nav-link">Academics</a>
-          <a href="#skills" class="nav-link">Skills</a>
           <a href="#projects" class="nav-link">Projects</a>
           <a href="#services" class="nav-link">Services</a>
-          <a href="#certifications" class="nav-link">Certifications</a>
+          <a href="#certifications" class="nav-link">Credentials</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
         <div class="nav-actions">
-          <a href="#contact" class="btn btn-sm btn-primary">Let's Connect</a>
+          ${
+            whatsappUrl
+              ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                  ${icon('whatsapp')}
+                  <span>WhatsApp</span>
+                </a>`
+              : `<a href="#contact" class="btn btn-sm btn-primary">Let's Connect</a>`
+          }
           <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
             ${icon('menu')}
           </button>
         </div>
       </div>
 
+      <!-- INTERACTIVE PULL CORD THEME SWITCH (REEL SIGNATURE) -->
+      <button
+        type="button"
+        class="pull-cord"
+        id="pull-cord-btn"
+        aria-label="Pull cord to switch between light and dark mode"
+        title="Pull or click cord to toggle Dark / Light Lab mode"
+      >
+        <span class="cord-track" id="cord-track">
+          <span class="cord-line"></span>
+          <span class="cord-beads" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="cord-knob"></span>
+        </span>
+        <span class="cord-hint" id="cord-hint">Pull me</span>
+      </button>
+
       <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#about" class="mobile-link">About</a>
+        <a href="#workshops" class="mobile-link">Workshops</a>
+        <a href="#journey" class="mobile-link">Journey</a>
         <a href="#academics" class="mobile-link">Academics</a>
         <a href="#skills" class="mobile-link">Skills</a>
         <a href="#projects" class="mobile-link">Projects</a>
         <a href="#services" class="mobile-link">Services</a>
-        <a href="#certifications" class="mobile-link">Certifications</a>
+        <a href="#certifications" class="mobile-link">Credentials</a>
         <a href="#contact" class="mobile-link">Contact</a>
       </div>
     </header>
 
     <main>
-      <!-- HERO SECTION -->
+      <!-- HERO SECTION (REEL SPLIT PATTERN) -->
       <section class="hero section" id="hero">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
@@ -78,25 +109,29 @@ export function renderPortfolio(data, academicStats) {
             </div>
 
             <h1 class="hero-title">
-              Hi, I'm <span class="gradient-text">${escapeHtml(profile.name)}</span>
+              Hi, I'm <span class="gradient-text">${escapeHtml(profile.shortName)}.</span>
+              <span class="hero-build-line">
+                I build <span class="build-pill" id="role-rotator">${escapeHtml(profile.roles[0])}</span>
+              </span>
             </h1>
-
-            <p class="hero-subtitle">
-              <span class="role-rotator" id="role-rotator">${escapeHtml(profile.roles[0])}</span>
-              <span class="subtitle-divider">•</span>
-              <span>${escapeHtml(bcaProgram.college)}</span>
-            </p>
 
             <p class="hero-bio">${escapeHtml(profile.bio)}</p>
 
             <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary">
-                <span>Explore Work</span>
+              ${
+                whatsappUrl
+                  ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                      ${icon('whatsapp')}
+                      <span>Start a project</span>
+                    </a>`
+                  : `<a href="#contact" class="btn btn-primary">
+                      <span>Start a project</span>
+                      ${icon('arrowUpRight')}
+                    </a>`
+              }
+              <a href="#workshops" class="btn btn-glass">
+                <span>See my work</span>
                 ${icon('arrowUpRight')}
-              </a>
-              <a href="#academics" class="btn btn-glass">
-                ${icon('graduation')}
-                <span>Academic Tracker</span>
               </a>
               <button type="button" class="btn btn-ghost copy-email-btn" data-email="${escapeHtml(contact.email)}">
                 ${icon('copy')}
@@ -105,6 +140,14 @@ export function renderPortfolio(data, academicStats) {
             </div>
 
             <div class="hero-socials">
+              ${
+                whatsappUrl
+                  ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip social-whatsapp" aria-label="WhatsApp">
+                      ${icon('whatsapp')}
+                      <span>${escapeHtml(contact.whatsapp?.displayNumber || 'WhatsApp')}</span>
+                    </a>`
+                  : ''
+              }
               <a href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
                 ${icon('github')}
                 <span>GitHub</span>
@@ -117,14 +160,6 @@ export function renderPortfolio(data, academicStats) {
                 ${icon('instagram')}
                 <span>Instagram</span>
               </a>
-              ${
-                whatsappUrl
-                  ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip social-whatsapp" aria-label="WhatsApp">
-                      ${icon('whatsapp')}
-                      <span>WhatsApp</span>
-                    </a>`
-                  : ''
-              }
             </div>
           </div>
 
@@ -145,7 +180,6 @@ export function renderPortfolio(data, academicStats) {
                     class="portrait-img"
                     loading="eager"
                   />
-                  <div class="portrait-ring" aria-hidden="true"></div>
                 </div>
 
                 <div class="stage-metrics">
@@ -170,48 +204,157 @@ export function renderPortfolio(data, academicStats) {
               </div>
               <div class="floating-chip chip-bottom">
                 ${icon('video')}
-                <span>Video Shoot & Editing</span>
+                <span>Video Shoot &amp; Editing</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ABOUT & DUAL IDENTITY -->
-      <section class="section" id="about">
+      <!-- INTERACTIVE 3D DOORS WORKSHOPS (REEL SIGNATURE) -->
+      <section class="section" id="workshops">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-kicker">01 / Identity</span>
-            <h2 class="section-title">Developer Mindset. Creator Eye.</h2>
+          <div class="section-head section-head-center reveal">
+            <span class="section-kicker">01 / Interactive Workshops</span>
+            <h2 class="section-title">Every door opens a different workshop</h2>
             <p class="section-desc">
-              Originally from <strong>${escapeHtml(profile.hometown)}</strong> and currently studying in <strong>${escapeHtml(profile.currentLocation)}</strong>, I combine structured computer science fundamentals with hands-on visual storytelling.
+              Click any 3D studio door below to swing it open and explore my engineering, video production, CS core, and design work.
             </p>
           </div>
 
-          <div class="bento-grid">
-            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
-              <div class="card-icon cyan">${icon('terminal')}</div>
-              <h3>Web &amp; Software Engineering</h3>
-              <p>
-                Building clean, modular web interfaces and backend logic using <strong>HTML, CSS, JavaScript, Node.js, Python, Java,</strong> and <strong>DBMS</strong> — backed by <strong>A+ grades</strong> in Data Structures, OOP using Java, and Web Technologies.
-              </p>
-            </article>
+          <div class="doors-grid reveal" role="tablist" aria-label="Workshop doors">
+            ${workshops
+              .map(
+                (ws, idx) => `
+                <button
+                  type="button"
+                  role="tab"
+                  class="door-card ${idx === 0 ? 'is-open' : ''}"
+                  data-door-target="${escapeHtml(ws.id)}"
+                  aria-selected="${idx === 0 ? 'true' : 'false'}"
+                >
+                  <span class="door-frame">
+                    <span class="door-portal door-portal-${escapeHtml(ws.doorColor)}">
+                      <span class="door-portal-icon">${icon(ws.icon)}</span>
+                      <span class="door-portal-tag">ENTER</span>
+                    </span>
+                    <span class="door-leaf door-leaf-${escapeHtml(ws.doorColor)}">
+                      <span class="door-arch-panel"></span>
+                      <span class="door-knob"></span>
+                    </span>
+                  </span>
+                  <span class="door-label">${escapeHtml(ws.label)}</span>
+                </button>
+              `
+              )
+              .join('')}
+          </div>
 
-            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
-              <div class="card-icon emerald">${icon('video')}</div>
-              <h3>Content Creation &amp; Video Editing</h3>
-              <p>
-                Planning, shooting, and editing engaging digital stories and reels. Skilled in visual framing, post-production pacing, and graphic tools including <strong>Photoshop</strong> and <strong>CorelDraw</strong>.
-              </p>
-            </article>
+          ${
+            firstWorkshop
+              ? `<div class="glass-card workshop-stage reveal" id="workshop-stage" role="tabpanel">
+                  ${workshops
+                    .map(
+                      (ws, idx) => `
+                      <div class="workshop-panel ${idx === 0 ? 'active' : ''}" id="ws-${escapeHtml(ws.id)}" ${idx === 0 ? '' : 'hidden'}>
+                        <div class="workshop-info">
+                          <span class="pill-tag">${escapeHtml(ws.shortTitle)}</span>
+                          <h3>${escapeHtml(ws.headline)}</h3>
+                          <p class="workshop-summary">${escapeHtml(ws.summary)}</p>
+                          <ul class="workshop-highlights">
+                            ${ws.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+                          </ul>
+                          <div class="tech-row">
+                            ${ws.tags.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join('')}
+                          </div>
+                          ${
+                            ws.ctaUrl
+                              ? `<a
+                                  href="${escapeHtml(ws.ctaUrl)}"
+                                  ${ws.ctaUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'}
+                                  class="btn btn-sm btn-primary"
+                                >
+                                  <span>${escapeHtml(ws.ctaLabel)}</span>
+                                  ${icon('arrowUpRight')}
+                                </a>`
+                              : ''
+                          }
+                        </div>
 
-            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
-              <div class="card-icon indigo">${icon('sparkles')}</div>
-              <h3>Continuous Growth Trajectory</h3>
-              <p>
-                Jumped from <strong>7.05 SGPA</strong> in Semester 1 to <strong>8.29 SGPA</strong> in Semester 2 (+1.24 improvement), alongside an <strong>ADCA (75% Grade A)</strong> diploma and hackathon experience at <strong>SPARKATHON</strong>.
+                        <div class="workshop-mockup" data-tilt data-tilt-max="6">
+                          <div class="mockup-bar">
+                            <span></span><span></span><span></span>
+                            <span class="mockup-url">${escapeHtml(ws.shortTitle.toLowerCase().replace(/\s+/g, '-'))}.subhash.dev</span>
+                          </div>
+                          <div class="mockup-screen mockup-accent-${escapeHtml(ws.doorColor)}">
+                            <div class="mockup-icon-lg">${icon(ws.icon)}</div>
+                            <span class="mockup-title">${escapeHtml(ws.mockupTitle)}</span>
+                            <span class="mockup-sub">${escapeHtml(ws.mockupSubtitle)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>
+      </section>
+
+      <!-- STICKY YEAR-MORPHING TIMELINE (REEL SIGNATURE) -->
+      <section class="section" id="journey">
+        <div class="container">
+          <div class="timeline-layout">
+            <div class="timeline-sticky reveal">
+              <span class="section-kicker">02 / Timeline</span>
+              <h2 class="timeline-heading">Let's go back in time.</h2>
+              <div class="timeline-year-display" id="timeline-year" aria-live="polite">
+                ${escapeHtml(initialYear)}
+              </div>
+              <p class="timeline-note">
+                From Darbhanga classrooms to Gurugram hackathons &amp; 8.29 SGPA — scroll to watch the timeline move.
               </p>
-            </article>
+            </div>
+
+            <div class="timeline-stream">
+              ${timeline
+                .map(
+                  (group) => `
+                  <div class="timeline-year-block" data-year-group="${escapeHtml(group.year)}">
+                    ${group.items
+                      .map(
+                        (item) => `
+                        <article class="glass-card timeline-card reveal" data-tilt data-tilt-max="4">
+                          <div class="timeline-card-top">
+                            <span class="pill-tag">${escapeHtml(item.tag)}</span>
+                            <span class="timeline-year-mini">${escapeHtml(group.year)}</span>
+                          </div>
+                          <h3>${escapeHtml(item.title)}</h3>
+                          <p class="timeline-org">${escapeHtml(item.org)}</p>
+                          <p class="timeline-desc">${escapeHtml(item.description)}</p>
+                          ${
+                            item.certId
+                              ? `<button type="button" class="btn btn-sm btn-glass" data-cert-open="${escapeHtml(item.certId)}">
+                                  ${icon('eye')}
+                                  <span>View Certificate</span>
+                                </button>`
+                              : item.anchor
+                              ? `<a href="${escapeHtml(item.anchor)}" class="btn btn-sm btn-glass">
+                                  <span>Inspect Grades</span>
+                                  ${icon('arrowUpRight')}
+                                </a>`
+                              : ''
+                          }
+                        </article>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
           </div>
         </div>
       </section>
@@ -220,7 +363,7 @@ export function renderPortfolio(data, academicStats) {
       <section class="section" id="academics">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">02 / Academics</span>
+            <span class="section-kicker">03 / Academics</span>
             <h2 class="section-title">Modular Academic Tracker</h2>
             <p class="section-desc">
               Built to grow semester by semester — cumulative CGPA, credits, and performance trajectory update dynamically as each new semester result is added.
@@ -360,7 +503,7 @@ export function renderPortfolio(data, academicStats) {
       <section class="section" id="skills">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">03 / Capabilities</span>
+            <span class="section-kicker">04 / Capabilities</span>
             <h2 class="section-title">Technical &amp; Creative Stack</h2>
             <p class="section-desc">
               A balanced toolkit spanning frontend/backend web development, core CS fundamentals, and video production.
@@ -413,7 +556,7 @@ export function renderPortfolio(data, academicStats) {
       <section class="section" id="projects">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">04 / Showcase</span>
+            <span class="section-kicker">05 / Showcase</span>
             <h2 class="section-title">Projects &amp; Creative Work</h2>
             <p class="section-desc">
               Code builds, hackathon participation, academic capstones, and visual content production.
@@ -468,7 +611,7 @@ export function renderPortfolio(data, academicStats) {
       <section class="section" id="services">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">05 / Services</span>
+            <span class="section-kicker">06 / Services</span>
             <h2 class="section-title">How I Can Help You</h2>
             <p class="section-desc">
               Available for freelance web builds, short-form/YouTube video editing, and visual design collaborations.
@@ -477,13 +620,12 @@ export function renderPortfolio(data, academicStats) {
 
           <div class="services-grid">
             ${services
-              .map(
-                (srv) => {
-                  const srvWaUrl = buildWhatsAppUrl(
-                    contact.whatsapp,
-                    `Hi Subhash! I'd like to discuss "${srv.title}" with you.`
-                  );
-                  return `
+              .map((srv) => {
+                const srvWaUrl = buildWhatsAppUrl(
+                  contact.whatsapp,
+                  `Hi Subhash! I'd like to discuss "${srv.title}" with you.`
+                );
+                return `
                   <article class="glass-card service-card reveal" data-tilt data-tilt-max="6">
                     <div class="service-top">
                       <div class="card-icon ${escapeHtml(srv.accent)}">${icon(srv.icon)}</div>
@@ -509,8 +651,7 @@ export function renderPortfolio(data, academicStats) {
                     </div>
                   </article>
                 `;
-                }
-              )
+              })
               .join('')}
           </div>
         </div>
@@ -520,7 +661,7 @@ export function renderPortfolio(data, academicStats) {
       <section class="section" id="certifications">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-kicker">06 / Credentials</span>
+            <span class="section-kicker">07 / Credentials</span>
             <h2 class="section-title">Certifications &amp; Hackathons</h2>
             <p class="section-desc">
               Verified diplomas and college innovation events — click any credential to inspect its full details &amp; marksheet breakdown.
@@ -560,18 +701,31 @@ export function renderPortfolio(data, academicStats) {
         </div>
       </section>
 
-      <!-- CONTACT SECTION -->
+      <!-- CONTACT SECTION (REEL CLOSING CTA) -->
       <section class="section" id="contact">
         <div class="container">
           <div class="glass-card contact-panel reveal">
             <div class="contact-info">
-              <span class="section-kicker">07 / Contact</span>
-              <h2 class="section-title">Let's Build or Create Together</h2>
+              <span class="section-kicker">08 / Contact</span>
+              <h2 class="section-title">Got a project? Let's build it together.</h2>
               <p class="section-desc">
                 Open to web development internships, freelance frontend/Node.js projects, hackathon teams, and video editing / content collaborations.
               </p>
 
               <div class="contact-cards">
+                ${
+                  whatsappUrl
+                    ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card contact-wa-highlight">
+                        <div class="card-icon emerald">${icon('whatsapp')}</div>
+                        <div class="contact-item-body">
+                          <span class="contact-label">WhatsApp (Fastest Reply)</span>
+                          <span class="contact-value">${escapeHtml(contact.whatsapp?.displayNumber || 'wa.me/916200774545')}</span>
+                        </div>
+                        ${icon('arrowUpRight', 'icon arrow-end')}
+                      </a>`
+                    : ''
+                }
+
                 <div class="contact-item">
                   <div class="card-icon cyan">${icon('mail')}</div>
                   <div class="contact-item-body">
@@ -610,18 +764,6 @@ export function renderPortfolio(data, academicStats) {
                   </div>
                   ${icon('arrowUpRight', 'icon arrow-end')}
                 </a>
-                ${
-                  whatsappUrl
-                    ? `<a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
-                        <div class="card-icon emerald">${icon('whatsapp')}</div>
-                        <div class="contact-item-body">
-                          <span class="contact-label">WhatsApp (Quick Chat)</span>
-                          <span class="contact-value">Message on WhatsApp</span>
-                        </div>
-                        ${icon('arrowUpRight', 'icon arrow-end')}
-                      </a>`
-                    : ''
-                }
               </div>
             </div>
 
@@ -644,10 +786,20 @@ export function renderPortfolio(data, academicStats) {
                 <label for="sender-message">Message</label>
                 <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
               </div>
-              <button type="submit" class="btn btn-primary btn-full">
-                ${icon('mail')}
-                <span>Open in Email App</span>
-              </button>
+              <div class="contact-form-actions">
+                <button type="submit" class="btn btn-primary btn-full">
+                  ${icon('mail')}
+                  <span>Open in Email App</span>
+                </button>
+                ${
+                  whatsappUrl
+                    ? `<button type="button" class="btn btn-glass btn-full" id="send-wa-form-btn">
+                        ${icon('whatsapp')}
+                        <span>Send via WhatsApp</span>
+                      </button>`
+                    : ''
+                }
+              </div>
             </form>
           </div>
         </div>
@@ -657,7 +809,7 @@ export function renderPortfolio(data, academicStats) {
     <footer class="footer">
       <div class="container footer-inner">
         <p>© ${new Date().getFullYear()} <strong>${escapeHtml(profile.name)}</strong> · ${escapeHtml(bcaProgram.college)}</p>
-        <p class="footer-note">Modular 3D Portfolio · Easy updates via <code>src/data/portfolioData.js</code></p>
+        <p class="footer-note">Modular 3D Portfolio · Pull the cord anytime · Easy updates via <code>src/data/portfolioData.js</code></p>
       </div>
     </footer>
 

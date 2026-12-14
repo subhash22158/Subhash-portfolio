@@ -5,8 +5,9 @@ import * as THREE from '../vendor/three.module.min.js';
  * Renders a layered particle field, glowing polyhedral core, and orbital rings
  * that react smoothly to pointer movement and scroll depth.
  */
-export function init3DScene(canvas) {
-  if (!canvas) return () => {};
+export function init3DScene(canvas, initialTheme = 'light') {
+  const noop = { setTheme: () => {}, dispose: () => {} };
+  if (!canvas) return noop;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
@@ -19,7 +20,7 @@ export function init3DScene(canvas) {
       powerPreference: 'high-performance',
     });
   } catch {
-    return () => {};
+    return noop;
   }
 
   const scene = new THREE.Scene();
@@ -223,9 +224,30 @@ export function init3DScene(canvas) {
     }
   };
 
+  const setTheme = (theme) => {
+    const isDark = theme === 'dark';
+    coreMat.color.setHex(isDark ? 0x0f172a : 0xe2e8f0);
+    coreMat.emissive.setHex(isDark ? 0x0ea5e9 : 0x3b82f6);
+    coreMat.emissiveIntensity = isDark ? 0.24 : 0.08;
+    coreMat.opacity = isDark ? 0.78 : 0.42;
+
+    wireMat.color.setHex(isDark ? 0x38bdf8 : 0x2563eb);
+    wireMat.opacity = isDark ? 0.28 : 0.16;
+
+    ring1Mat.color.setHex(isDark ? 0x818cf8 : 0x6366f1);
+    ring1Mat.opacity = isDark ? 0.36 : 0.2;
+
+    ring2Mat.color.setHex(isDark ? 0x34d399 : 0x10b981);
+    ring2Mat.opacity = isDark ? 0.24 : 0.16;
+
+    particleMat.opacity = isDark ? 0.72 : 0.34;
+    if (reducedMotion) renderer.render(scene, camera);
+  };
+
+  setTheme(initialTheme);
   renderFrame();
 
-  return () => {
+  const dispose = () => {
     isDisposed = true;
     window.cancelAnimationFrame(rafId);
     window.removeEventListener('pointermove', onPointerMove);
@@ -245,4 +267,6 @@ export function init3DScene(canvas) {
     particleMat.dispose();
     renderer.dispose();
   };
+
+  return { setTheme, dispose };
 }
