@@ -1,0 +1,575 @@
+import { icon } from './icons.js';
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getGradeClass(grade) {
+  if (grade === 'A+') return 'grade-aplus';
+  if (grade === 'A' || grade === 'B+') return 'grade-a';
+  if (grade === 'B') return 'grade-b';
+  return 'grade-c';
+}
+
+export function renderPortfolio(data, academicStats) {
+  const { profile, contact, bcaProgram, schooling, skills, certifications, projects } = data;
+
+  return `
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand" aria-label="${escapeHtml(profile.name)} Home">
+          <span class="brand-mark">${escapeHtml(profile.monogram)}</span>
+          <span class="brand-text">${escapeHtml(profile.name)}</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#academics" class="nav-link">Academics</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#certifications" class="nav-link">Certifications</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-sm btn-primary">Let's Connect</a>
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+            ${icon('menu')}
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#academics" class="mobile-link">Academics</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#certifications" class="mobile-link">Certifications</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(profile.badge)}</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient-text">${escapeHtml(profile.name)}</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              <span class="role-rotator" id="role-rotator">${escapeHtml(profile.roles[0])}</span>
+              <span class="subtitle-divider">•</span>
+              <span>${escapeHtml(bcaProgram.college)}</span>
+            </p>
+
+            <p class="hero-bio">${escapeHtml(profile.bio)}</p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Work</span>
+                ${icon('arrowUpRight')}
+              </a>
+              <a href="#academics" class="btn btn-glass">
+                ${icon('graduation')}
+                <span>Academic Tracker</span>
+              </a>
+              <button type="button" class="btn btn-ghost copy-email-btn" data-email="${escapeHtml(contact.email)}">
+                ${icon('copy')}
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <div class="hero-socials">
+              <a href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
+                ${icon('github')}
+                <span>GitHub</span>
+              </a>
+              <a href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+                ${icon('linkedin')}
+                <span>LinkedIn</span>
+              </a>
+              <a href="${escapeHtml(contact.instagram)}" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Instagram">
+                ${icon('instagram')}
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3D FLOATING PROFILE STAGE -->
+          <div class="hero-visual reveal">
+            <div class="profile-stage" data-tilt data-tilt-max="10">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="stage-frame">
+                <div class="stage-header">
+                  <span class="stage-code">BCA · ${escapeHtml(bcaProgram.batch)}</span>
+                  <span class="stage-loc">${icon('mapPin')} ${escapeHtml(profile.currentLocation)}</span>
+                </div>
+
+                <div class="portrait-wrap">
+                  <img
+                    src="${escapeHtml(profile.avatar)}"
+                    alt="${escapeHtml(profile.name)} portrait"
+                    class="portrait-img"
+                    loading="eager"
+                  />
+                  <div class="portrait-ring" aria-hidden="true"></div>
+                </div>
+
+                <div class="stage-metrics">
+                  <div class="metric-box">
+                    <span class="metric-val">${escapeHtml(academicStats.cgpa)}</span>
+                    <span class="metric-lbl">BCA CGPA</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-val">${escapeHtml(academicStats.latestSgpa)}</span>
+                    <span class="metric-lbl">Sem ${academicStats.completedSemesters} SGPA</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-val">${academicStats.completedSemesters}/${academicStats.totalSemesters}</span>
+                    <span class="metric-lbl">Semesters</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-chip chip-top">
+                ${icon('code')}
+                <span>Java · DSA · Node.js</span>
+              </div>
+              <div class="floating-chip chip-bottom">
+                ${icon('video')}
+                <span>Video Shoot & Editing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT & DUAL IDENTITY -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">01 / Identity</span>
+            <h2 class="section-title">Developer Mindset. Creator Eye.</h2>
+            <p class="section-desc">
+              Originally from <strong>${escapeHtml(profile.hometown)}</strong> and currently studying in <strong>${escapeHtml(profile.currentLocation)}</strong>, I combine structured computer science fundamentals with hands-on visual storytelling.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
+              <div class="card-icon cyan">${icon('terminal')}</div>
+              <h3>Web &amp; Software Engineering</h3>
+              <p>
+                Building clean, modular web interfaces and backend logic using <strong>HTML, CSS, JavaScript, Node.js, Python, Java,</strong> and <strong>DBMS</strong> — backed by <strong>A+ grades</strong> in Data Structures, OOP using Java, and Web Technologies.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
+              <div class="card-icon emerald">${icon('video')}</div>
+              <h3>Content Creation &amp; Video Editing</h3>
+              <p>
+                Planning, shooting, and editing engaging digital stories and reels. Skilled in visual framing, post-production pacing, and graphic tools including <strong>Photoshop</strong> and <strong>CorelDraw</strong>.
+              </p>
+            </article>
+
+            <article class="glass-card bento-card reveal" data-tilt data-tilt-max="6">
+              <div class="card-icon indigo">${icon('sparkles')}</div>
+              <h3>Continuous Growth Trajectory</h3>
+              <p>
+                Jumped from <strong>7.05 SGPA</strong> in Semester 1 to <strong>8.29 SGPA</strong> in Semester 2 (+1.24 improvement), alongside an <strong>ADCA (75% Grade A)</strong> diploma and hackathon experience at <strong>SPARKATHON</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACADEMIC JOURNEY & LIVE SEMESTER TRACKER -->
+      <section class="section" id="academics">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">02 / Academics</span>
+            <h2 class="section-title">Modular Academic Tracker</h2>
+            <p class="section-desc">
+              Built to grow semester by semester — cumulative CGPA, credits, and performance trajectory update dynamically as each new semester result is added.
+            </p>
+          </div>
+
+          <div class="glass-card academic-overview reveal">
+            <div class="academic-top">
+              <div>
+                <span class="pill-tag">${escapeHtml(bcaProgram.batch)} • ${escapeHtml(bcaProgram.accreditation)}</span>
+                <h3 class="degree-name">${escapeHtml(bcaProgram.degree)}</h3>
+                <p class="college-meta">${escapeHtml(bcaProgram.college)} · ${escapeHtml(bcaProgram.affiliation)}</p>
+              </div>
+              <div class="cgpa-showcase">
+                <div class="cgpa-ring">
+                  <span class="cgpa-number">${escapeHtml(academicStats.cgpa)}</span>
+                  <span class="cgpa-caption">Cumulative CGPA</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-block">
+              <div class="progress-meta">
+                <span>Degree Progress: <strong>${academicStats.completedSemesters} of ${academicStats.totalSemesters} Semesters Completed</strong></span>
+                <span>${academicStats.totalCredits} Credits Earned · ${academicStats.overallPercentage}% Aggregate (${academicStats.totalMarksObtained}/${academicStats.totalMaxMarks})</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="${academicStats.progressPercent}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width: ${academicStats.progressPercent}%"></div>
+              </div>
+            </div>
+
+            <!-- SGPA Trajectory Bars -->
+            <div class="trajectory-grid">
+              ${academicStats.semesters
+                .map(
+                  (sem) => `
+                  <div class="trajectory-item">
+                    <div class="traj-head">
+                      <span>${escapeHtml(sem.label)} (${escapeHtml(sem.examSession)})</span>
+                      <strong>SGPA ${sem.sgpa.toFixed(2)}</strong>
+                    </div>
+                    <div class="traj-bar-track">
+                      <div class="traj-bar-fill" style="width: ${Math.min(100, (sem.sgpa / 10) * 100)}%"></div>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+              ${
+                academicStats.sgpaDelta > 0
+                  ? `<div class="delta-badge">+${academicStats.sgpaDelta.toFixed(2)} SGPA Boost in Sem ${academicStats.completedSemesters}</div>`
+                  : ''
+              }
+            </div>
+
+            <!-- Interactive Semester Tabs -->
+            <div class="semester-tabs" role="tablist" aria-label="Semester details">
+              ${academicStats.semesters
+                .map(
+                  (sem, idx) => `
+                  <button
+                    type="button"
+                    role="tab"
+                    class="sem-tab ${idx === academicStats.semesters.length - 1 ? 'active' : ''}"
+                    data-sem-target="${escapeHtml(sem.id)}"
+                    aria-selected="${idx === academicStats.semesters.length - 1 ? 'true' : 'false'}"
+                  >
+                    ${escapeHtml(sem.label)} · ${sem.sgpa.toFixed(2)}
+                  </button>
+                `
+                )
+                .join('')}
+              <span class="sem-tab upcoming" title="Ready for future updates in src/data/portfolioData.js">
+                Sem ${academicStats.completedSemesters + 1}–${academicStats.totalSemesters} · Upcoming
+              </span>
+            </div>
+
+            <div class="semester-panels">
+              ${academicStats.semesters
+                .map((sem, idx) => {
+                  const isLatest = idx === academicStats.semesters.length - 1;
+                  return `
+                  <div class="sem-panel ${isLatest ? 'active' : ''}" id="panel-${escapeHtml(sem.id)}" role="tabpanel" ${isLatest ? '' : 'hidden'}>
+                    <div class="sem-summary-row">
+                      <span>Exam: <strong>${escapeHtml(sem.examSession)}</strong></span>
+                      <span>Marks: <strong>${sem.marksObtained} / ${sem.maxMarks}</strong></span>
+                      <span>Credits: <strong>${sem.credits}</strong> (Points: ${sem.creditPoints})</span>
+                      <span>Status: <strong class="pass-tag">${escapeHtml(sem.status)}</strong></span>
+                      <span>Published: ${escapeHtml(sem.publishedDate)}</span>
+                    </div>
+                    <div class="subjects-grid">
+                      ${sem.subjects
+                        .map(
+                          (sub) => `
+                          <div class="subject-chip">
+                            <span class="subject-name">${escapeHtml(sub.name)}</span>
+                            <div class="subject-right">
+                              <span class="subject-marks">${escapeHtml(sub.marks)}</span>
+                              <span class="grade-badge ${getGradeClass(sub.grade)}">${escapeHtml(sub.grade)}</span>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Schooling Foundation -->
+          <div class="schooling-grid">
+            ${schooling
+              .map(
+                (edu) => `
+                <article class="glass-card school-card reveal" data-tilt data-tilt-max="5">
+                  <div class="school-top">
+                    <span class="pill-tag">${escapeHtml(edu.year)} · ${escapeHtml(edu.division)}</span>
+                    <span class="school-score">${escapeHtml(edu.score)}</span>
+                  </div>
+                  <h3>${escapeHtml(edu.level)}</h3>
+                  <p class="school-inst">${escapeHtml(edu.institution)}</p>
+                  <p class="school-board">${escapeHtml(edu.board)}</p>
+                  <p class="school-stream">${escapeHtml(edu.stream)}</p>
+                  <p class="school-highlight">${escapeHtml(edu.highlight)}</p>
+                </article>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS MATRIX -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">03 / Capabilities</span>
+            <h2 class="section-title">Technical &amp; Creative Stack</h2>
+            <p class="section-desc">
+              A balanced toolkit spanning frontend/backend web development, core CS fundamentals, and video production.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="skill-filters">
+            <button type="button" class="filter-btn active" data-skill-filter="all">All Skills</button>
+            ${skills.categories
+              .map(
+                (cat) => `
+                <button type="button" class="filter-btn" data-skill-filter="${escapeHtml(cat.id)}">
+                  ${escapeHtml(cat.title)}
+                </button>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div class="skills-grid">
+            ${skills.categories
+              .map(
+                (cat) => `
+                <article class="glass-card skill-card reveal" data-skill-cat="${escapeHtml(cat.id)}" data-tilt data-tilt-max="6">
+                  <div class="skill-card-head">
+                    <h3>${escapeHtml(cat.title)}</h3>
+                    <p>${escapeHtml(cat.subtitle)}</p>
+                  </div>
+                  <div class="skill-tags">
+                    ${cat.items
+                      .map(
+                        (item) => `
+                        <div class="skill-pill accent-${escapeHtml(cat.accent)}">
+                          <span class="skill-name">${escapeHtml(item.name)}</span>
+                          <span class="skill-meta">${escapeHtml(item.tag)}</span>
+                        </div>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                </article>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS & CREATIVE WORK -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">04 / Showcase</span>
+            <h2 class="section-title">Projects &amp; Creative Work</h2>
+            <p class="section-desc">
+              Code builds, hackathon participation, academic capstones, and visual content production.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="project-filters">
+            <button type="button" class="filter-btn active" data-project-filter="all">All Work</button>
+            <button type="button" class="filter-btn" data-project-filter="web">Web &amp; Code</button>
+            <button type="button" class="filter-btn" data-project-filter="creative">Content &amp; Editing</button>
+          </div>
+
+          <div class="projects-grid">
+            ${projects
+              .map(
+                (proj) => `
+                <article class="glass-card project-card reveal" data-project-cat="${escapeHtml(proj.category)}" data-tilt data-tilt-max="7">
+                  <div class="project-top">
+                    <span class="pill-tag">${escapeHtml(proj.categoryLabel)}</span>
+                    <span class="project-year">${escapeHtml(proj.status)} · ${escapeHtml(proj.year)}</span>
+                  </div>
+                  <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                  <p class="project-summary">${escapeHtml(proj.summary)}</p>
+                  <div class="tech-row">
+                    ${proj.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                  ${
+                    proj.links.length > 0
+                      ? `<div class="project-links">
+                          ${proj.links
+                            .map(
+                              (lnk) => `
+                              <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm ${lnk.primary ? 'btn-primary' : 'btn-glass'}">
+                                <span>${escapeHtml(lnk.label)}</span>
+                                ${icon('arrowUpRight')}
+                              </a>
+                            `
+                            )
+                            .join('')}
+                        </div>`
+                      : ''
+                  }
+                </article>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+      <section class="section" id="certifications">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">05 / Credentials</span>
+            <h2 class="section-title">Certifications &amp; Hackathons</h2>
+            <p class="section-desc">
+              Verified diplomas and college innovation events, structured for quick additions over upcoming semesters.
+            </p>
+          </div>
+
+          <div class="certs-grid">
+            ${certifications
+              .map(
+                (cert) => `
+                <article class="glass-card cert-card reveal" data-tilt data-tilt-max="6">
+                  <div class="cert-header">
+                    <div class="card-icon cyan">${icon('award')}</div>
+                    <div class="cert-badges">
+                      <span class="pill-tag">${escapeHtml(cert.category)}</span>
+                      <span class="cert-score-badge">${escapeHtml(cert.badge)}</span>
+                    </div>
+                  </div>
+                  <h3>${escapeHtml(cert.title)}</h3>
+                  <p class="cert-issuer">${escapeHtml(cert.issuer)}</p>
+                  <p class="cert-meta">${escapeHtml(cert.credentialMeta)} · ${escapeHtml(cert.period)}</p>
+                  <p class="cert-summary-line"><strong>Result / Scope:</strong> ${escapeHtml(cert.marksSummary)} (Issued: ${escapeHtml(cert.issueDate)})</p>
+                  <ul class="cert-details">
+                    ${cert.details.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+                  </ul>
+                </article>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="glass-card contact-panel reveal">
+            <div class="contact-info">
+              <span class="section-kicker">06 / Contact</span>
+              <h2 class="section-title">Let's Build or Create Together</h2>
+              <p class="section-desc">
+                Open to web development internships, freelance frontend/Node.js projects, hackathon teams, and video editing / content collaborations.
+              </p>
+
+              <div class="contact-cards">
+                <div class="contact-item">
+                  <div class="card-icon cyan">${icon('mail')}</div>
+                  <div class="contact-item-body">
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:${escapeHtml(contact.email)}" class="contact-value">${escapeHtml(contact.email)}</a>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-glass copy-email-btn" data-email="${escapeHtml(contact.email)}" aria-label="Copy email address">
+                    ${icon('copy')}
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <a href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                  <div class="card-icon indigo">${icon('github')}</div>
+                  <div class="contact-item-body">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/${escapeHtml(contact.githubHandle)}</span>
+                  </div>
+                  ${icon('arrowUpRight', 'icon arrow-end')}
+                </a>
+
+                <a href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                  <div class="card-icon cyan">${icon('linkedin')}</div>
+                  <div class="contact-item-body">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">Subhash Kumar</span>
+                  </div>
+                  ${icon('arrowUpRight', 'icon arrow-end')}
+                </a>
+
+                <a href="${escapeHtml(contact.instagram)}" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                  <div class="card-icon emerald">${icon('instagram')}</div>
+                  <div class="contact-item-body">
+                    <span class="contact-label">Instagram (Content &amp; Edits)</span>
+                    <span class="contact-value">${escapeHtml(contact.instagramHandle)}</span>
+                  </div>
+                  ${icon('arrowUpRight', 'icon arrow-end')}
+                </a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+              <h3>Send a Quick Message</h3>
+              <div class="field">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="e.g. Rahul Sharma" required />
+              </div>
+              <div class="field">
+                <label for="sender-topic">Topic</label>
+                <select id="sender-topic" name="topic">
+                  <option value="Web Development / Internship">Web Development / Internship</option>
+                  <option value="Video Editing / Content Creation">Video Editing / Content Creation</option>
+                  <option value="Hackathon / Tech Collaboration">Hackathon / Tech Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sender-message">Message</label>
+                <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                ${icon('mail')}
+                <span>Open in Email App</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© ${new Date().getFullYear()} <strong>${escapeHtml(profile.name)}</strong> · ${escapeHtml(bcaProgram.college)}</p>
+        <p class="footer-note">Modular 3D Portfolio · Easy updates via <code>src/data/portfolioData.js</code></p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  `;
+}

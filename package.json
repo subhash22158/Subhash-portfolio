@@ -1,0 +1,12 @@
+{
+  "name": "subhash-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular 3D personal portfolio of Subhash Kumar — BCA Student, Web Developer, Content Creator & Video Editor",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}
