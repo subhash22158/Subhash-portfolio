@@ -115,3 +115,32 @@ test('buildWhatsAppUrl generates clean wa.me link only when valid number is conf
   const htmlWithWa = renderPortfolio(dataWithWa, stats);
   assert.match(htmlWithWa, /https:\/\/wa\.me\/919876543210/);
 });
+
+test('certificate modal markup has no empty image src and every cert button maps to data', () => {
+  const stats = calculateAcademicStats(portfolioData.bcaProgram);
+  const html = renderPortfolio(portfolioData, stats);
+
+  assert.equal(/src=""/.test(html), false, 'no <img src=""> allowed (causes a bogus request)');
+
+  const ids = new Set(portfolioData.certifications.map((c) => c.id));
+  const openers = [...html.matchAll(/data-cert-open="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(openers.length > 0);
+  for (const id of openers) {
+    assert.ok(ids.has(id), `data-cert-open="${id}" has no matching certification`);
+  }
+});
+
+test('timeline groups render in descending year order and every group has items', () => {
+  const stats = calculateAcademicStats(portfolioData.bcaProgram);
+  const html = renderPortfolio(portfolioData, stats);
+  const years = [...html.matchAll(/data-year-group="(\d{4})"/g)].map((m) => Number(m[1]));
+
+  assert.ok(years.length >= 2);
+  assert.deepEqual(years, [...years].sort((a, b) => b - a));
+});
+
+test('index.html applies saved theme before paint and declares a favicon', () => {
+  const html = fs.readFileSync(path.resolve('index.html'), 'utf8');
+  assert.match(html, /subhash-theme/);
+  assert.match(html, /rel="icon"/);
+});

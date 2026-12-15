@@ -1971,11 +1971,28 @@ img {
   .contact-form-actions {
     grid-template-columns: 1fr;
   }
+
+  /* Keep the pull cord from covering hero content on small screens */
+  .cord-line {
+    height: 8px;
+  }
+
+  .cord-hint {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .pull-cord.is-pulling .cord-track {
+    animation: none;
+  }
+
+  .cord-track {
+    transition: none;
   }
 
   .reveal {

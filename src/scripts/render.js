@@ -830,7 +830,7 @@ export function renderPortfolio(data, academicStats) {
         <p class="cert-modal-meta" id="cert-modal-meta"></p>
 
         <div class="cert-modal-image-wrap" id="cert-modal-image-wrap" hidden>
-          <img src="" alt="" id="cert-modal-image" />
+          <img alt="" id="cert-modal-image" />
         </div>
 
         <div class="cert-modal-body" id="cert-modal-body"></div>

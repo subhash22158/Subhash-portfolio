@@ -7,6 +7,11 @@ Personal 3D portfolio of **Subhash Kumar** — BCA Undergraduate at **DPG Degree
 - **3D Tilt & Specular Glass Cards:** Hardware-accelerated perspective tilt and dynamic cursor spotlight.
 - **Zero-Build Native ESM:** Works directly on any static host (including GitHub Pages) with zero bundler lock-in or native binary dependencies.
 - **Live Modular Academic Tracker:** Automatically calculates cumulative CGPA, degree progress (`2/6` semesters), total credits, and SGPA trajectory (`7.05 → 8.29`) from `src/data/portfolioData.js`.
+- **Pull-Cord Light/Dark Theme:** Drag or click the beaded cord (top-right) to switch between Clean Studio Light and 3D Dark Lab modes. The choice is saved and applied before first paint, and the Three.js scene recolors live.
+- **3D Workshop Doors:** Four archway doors (Web, Content & Video, Programming & CS, Graphic & DTP) that swing open to reveal that workshop's projects and highlights.
+- **Sticky Year Timeline:** The year counter morphs 2026 → 2023 as you scroll through milestones, with certificate and marks viewers.
+- **Certificate Lightbox:** Keyboard-accessible modal (Esc / backdrop / close button, focus trapped) showing ADCA Statement of Marks and SPARKATHON details.
+- **Services + WhatsApp:** Services cards, hero, contact card and the contact form all link to WhatsApp (`contact.whatsapp.number` in `src/data/portfolioData.js`).
 - **Filterable Skills & Showcase:** Instant filtering across Web Development, Programming & CS Core, and Content Creation & Editing.
 
 ---

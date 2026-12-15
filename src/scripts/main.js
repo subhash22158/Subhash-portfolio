@@ -320,7 +320,8 @@ function setupCertificateModal(certifications) {
       imgEl.alt = `${cert.title} certificate`;
       imgWrap.hidden = false;
     } else {
-      imgEl.src = '';
+      imgEl.removeAttribute('src');
+      imgEl.alt = '';
       imgWrap.hidden = true;
     }
 
@@ -381,7 +382,30 @@ function setupCertificateModal(certifications) {
     if (e.target === modal) closeModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (modal.hidden) return;
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+
+    // Keep keyboard focus inside the open dialog
+    const focusable = modal.querySelectorAll(
+      'button:not([disabled]), a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!modal.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 }
 
