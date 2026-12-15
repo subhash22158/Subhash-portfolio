@@ -158,5 +158,7 @@ test('studio controls expose four light modes and audio mute, with a mobile layo
   for (const mode of ['warm', 'cool', 'daylight', 'rgb']) assert.match(html, new RegExp(`value="${mode}"`));
   assert.match(html, /id="audio-toggle"/);
   assert.match(css, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)/);
+  assert.match(css, /\.nav-toggle\s*\{\s*display:\s*inline-flex/s);
   assert.match(css, /\[data-light-mode='rgb'\]/);
 });
