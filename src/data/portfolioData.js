@@ -487,6 +487,21 @@ export const portfolioData = {
 
   projects: [
     {
+      id: 'kharchsetu', title: 'KharchSetu', category: 'web', categoryLabel: 'Personal Finance', status: 'Project', year: '2026',
+      summary: 'A personal finance project focused on tracking and organizing everyday expenses.',
+      tech: ['Web Development', 'JavaScript'], links: [{ label: 'GitHub Repo', url: 'https://github.com/subhash22158/KharchSetu', primary: true }],
+    },
+    {
+      id: 'scamshieldai', title: 'ScamShieldAI', category: 'web', categoryLabel: 'AI & Security', status: 'Project', year: '2026',
+      summary: 'An AI focused project exploring ways to identify and guard against online scams.',
+      tech: ['AI', 'Web Development'], links: [{ label: 'GitHub Repo', url: 'https://github.com/subhash22158/ScamShieldAI', primary: true }],
+    },
+    {
+      id: 'airfarex', title: 'AirFareX', category: 'web', categoryLabel: 'Travel Technology', status: 'Project', year: '2026',
+      summary: 'A travel focused web project centered on air fare discovery and comparison.',
+      tech: ['Web Development', 'JavaScript'], links: [{ label: 'GitHub Repo', url: 'https://github.com/subhash22158/AirFareX', primary: true }],
+    },
+    {
       id: 'modular-3d-portfolio',
       title: 'Interactive 3D Personal Portfolio',
       category: 'web',

@@ -82,6 +82,13 @@ test('renderPortfolio outputs expected content and escapes untrusted HTML', () =
   assert.match(html, /ADCA/);
   assert.match(html, /SPARKATHON/);
   assert.match(html, /id="pull-cord-btn"/);
+  assert.match(html, /id="light-mode"/);
+  assert.match(html, /value="warm"/);
+  assert.match(html, /value="cool"/);
+  assert.match(html, /value="daylight"/);
+  assert.match(html, /value="rgb"/);
+  assert.match(html, /id="audio-toggle"/);
+  for (const id of ['kharchsetu', 'scamshieldai', 'airfarex']) assert.ok(portfolioData.projects.some((project) => project.id === id));
   assert.match(html, /id="workshops"/);
   assert.match(html, /data-door-target="web-workshop"/);
   assert.match(html, /id="journey"/);
@@ -143,4 +150,13 @@ test('index.html applies saved theme before paint and declares a favicon', () =>
   const html = fs.readFileSync(path.resolve('index.html'), 'utf8');
   assert.match(html, /subhash-theme/);
   assert.match(html, /rel="icon"/);
+});
+
+test('studio controls expose four light modes and audio mute, with a mobile layout breakpoint', () => {
+  const html = renderPortfolio(portfolioData, calculateAcademicStats(portfolioData.bcaProgram));
+  const css = fs.readFileSync(path.resolve('src/styles/main.css'), 'utf8');
+  for (const mode of ['warm', 'cool', 'daylight', 'rgb']) assert.match(html, new RegExp(`value="${mode}"`));
+  assert.match(html, /id="audio-toggle"/);
+  assert.match(css, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(css, /\[data-light-mode='rgb'\]/);
 });

@@ -86,6 +86,15 @@ export function renderPortfolio(data, academicStats) {
         <span class="cord-hint" id="cord-hint">Pull me</span>
       </button>
 
+      <div class="studio-controls" aria-label="Studio settings">
+        <label class="sr-only" for="light-mode">Lighting mode</label>
+        <select id="light-mode" class="studio-select" aria-label="Lighting mode">
+          <option value="warm">Warm</option><option value="cool">Cool</option>
+          <option value="daylight">Daylight</option><option value="rgb">RGB</option>
+        </select>
+        <button type="button" class="studio-audio" id="audio-toggle" aria-pressed="false" aria-label="Play soft ambient audio">♫ Sound off</button>
+      </div>
+
       <div class="mobile-menu" id="mobile-menu" hidden>
         <a href="#workshops" class="mobile-link">Workshops</a>
         <a href="#journey" class="mobile-link">Journey</a>

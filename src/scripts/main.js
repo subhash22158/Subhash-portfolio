@@ -25,7 +25,7 @@ function showToast(message) {
   }, 2600);
 }
 
-function setupPullCordTheme(sceneCtrl) {
+function setupPullCordTheme(sceneCtrl, onPull = () => {}) {
   const btn = document.getElementById('pull-cord-btn');
   const track = document.getElementById('cord-track');
   const hint = document.getElementById('cord-hint');
@@ -63,7 +63,8 @@ function setupPullCordTheme(sceneCtrl) {
     btn.classList.add('is-pulling');
     const next = currentTheme === 'light' ? 'dark' : 'light';
     applyTheme(next);
-    showToast(next === 'dark' ? '3D Dark Lab Mode Activated' : 'Clean Studio Light Mode Activated');
+    onPull();
+    showToast(next === 'dark' ? 'Studio lights on' : 'Studio lights dimmed');
   };
 
   let startY = 0;
@@ -99,6 +100,75 @@ function setupPullCordTheme(sceneCtrl) {
     if (!dragged) triggerPull();
     dragged = false;
   });
+}
+
+function setupStudioLightsAndAudio() {
+  const modes = ['warm', 'cool', 'daylight', 'rgb'];
+  const labels = { warm: 'Warm light', cool: 'Cool light', daylight: 'Daylight', rgb: 'RGB light' };
+  const selector = document.getElementById('light-mode');
+  const audioButton = document.getElementById('audio-toggle');
+  if (selector) {
+    let mode = 'daylight';
+    try { const saved = localStorage.getItem('portfolio-light-mode'); if (modes.includes(saved)) mode = saved; } catch {}
+    const apply = (value) => {
+      mode = value;
+      document.documentElement.dataset.lightMode = value;
+      selector.value = value;
+      selector.setAttribute('aria-label', `Lighting mode: ${labels[value]}`);
+      try { localStorage.setItem('portfolio-light-mode', value); } catch {}
+    };
+    apply(mode);
+    selector.addEventListener('change', () => apply(selector.value));
+  }
+  if (!audioButton) return () => {};
+  let context; let gain; let playing = false; let sequenceTimer;
+  const frequencies = [261.63, 329.63, 392, 493.88, 392, 329.63, 293.66, 349.23];
+  const startAudio = async () => {
+    try {
+      if (!context) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) throw new Error('Audio is not supported');
+        context = new AudioContext();
+        gain = context.createGain(); gain.gain.value = 0;
+        gain.connect(context.destination);
+        const playNote = (frequency, startAt) => {
+          const osc = context.createOscillator(); const env = context.createGain();
+          osc.type = 'sine'; osc.frequency.value = frequency;
+          env.gain.setValueAtTime(0.0001, startAt); env.gain.exponentialRampToValueAtTime(0.18, startAt + 0.08);
+          env.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.8);
+          osc.connect(env); env.connect(gain); osc.start(startAt); osc.stop(startAt + 1.9);
+        };
+        let step = 0;
+        sequenceTimer = window.setInterval(() => {
+          if (!playing || context.state !== 'running') return;
+          const now = context.currentTime;
+          playNote(frequencies[step % frequencies.length], now);
+          if (step % 4 === 0) playNote(frequencies[step % frequencies.length] / 2, now);
+          step += 1;
+        }, 900);
+      }
+      await context.resume();
+      playing = true;
+      gain.gain.setTargetAtTime(0.12, context.currentTime, 0.35);
+      audioButton.setAttribute('aria-pressed', 'true');
+      audioButton.textContent = '♫ Sound on';
+      audioButton.setAttribute('aria-label', 'Mute ambient audio');
+    } catch {
+      // Autoplay is commonly blocked until a visitor interacts with the page.
+    }
+  };
+  const muteAudio = () => {
+    if (!context || !playing) { startAudio(); return; }
+    playing = false;
+    gain.gain.setTargetAtTime(0, context.currentTime, 0.2);
+    audioButton.setAttribute('aria-pressed', 'false');
+    audioButton.textContent = '♫ Sound off';
+    audioButton.setAttribute('aria-label', 'Play soft ambient audio');
+  };
+  audioButton.addEventListener('click', muteAudio);
+  // Try ambient playback when the site opens; browsers may defer it until interaction.
+  startAudio();
+  return startAudio;
 }
 
 function setupRoleRotator(roles) {
@@ -456,7 +526,16 @@ function bootstrap() {
 
   const canvas = document.getElementById('bg-canvas');
   const sceneCtrl = init3DScene(canvas, 'light');
-  setupPullCordTheme(sceneCtrl);
+  const startAudio = setupStudioLightsAndAudio();
+  setupPullCordTheme(sceneCtrl, () => {
+    const selector = document.getElementById('light-mode');
+    if (selector) {
+      const modes = ['warm', 'cool', 'daylight', 'rgb'];
+      selector.value = modes[(modes.indexOf(selector.value) + 1) % modes.length];
+      selector.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    startAudio();
+  });
   init3DTiltCards();
 
   setupRoleRotator(portfolioData.profile.roles);
